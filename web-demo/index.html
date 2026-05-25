@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 对话助手 — DeepSeek 式小程序演示</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 设备外壳 -->
+  <div class="device-frame">
+    <!-- 状态栏 -->
+    <div class="status-bar">
+      <span class="time">20:24</span>
+      <div class="status-icons">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.73 0 1.33-.6 1.33-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+      </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav-bar">
+      <button class="back-btn" id="toggleSidebar">☰</button>
+      <h1 class="nav-title">AI 对话助手</h1>
+      <button class="nav-btn" id="goHomeBtn" title="首页">🏠</button>
+    </div>
+
+    <!-- 页面容器 -->
+    <div class="page-container">
+      <!-- 1. 空态欢迎屏 -->
+      <div class="page empty-state active" id="emptyStatePage">
+        <div class="empty-content">
+          <div class="logo-large">🤖</div>
+          <h2 class="slogan">你的 AI 智能伙伴</h2>
+          <p class="subtitle">支持深度思考模式，让回答更深入</p>
+          
+          <div class="suggestion-chips">
+            <button class="chip" data-suggestion="帮我写一首关于春天的诗">🌸 帮我写一首春天的诗</button>
+            <button class="chip" data-suggestion="解释量子计算的基本原理">⚛️ 量子计算是什么？</button>
+            <button class="chip" data-suggestion="推荐几部科幻电影并说明理由">🎬 推荐科幻电影</button>
+            <button class="chip" data-suggestion="用Python写一个贪吃蛇游戏">🐍 Python游戏教程</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 对话页 -->
+      <div class="page chat-page" id="chatPage">
+        <div class="messages-container" id="messagesContainer">
+          <!-- 动态生成消息 -->
+        </div>
+        
+        <!-- Composer 输入区 -->
+        <div class="composer-area">
+          <div class="thinking-toggle" id="thinkingToggle">
+            <span class="toggle-label">深度思考</span>
+            <label class="switch">
+              <input type="checkbox" id="thinkingSwitch">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          
+          <div class="input-wrapper">
+            <textarea 
+              id="userInput" 
+              placeholder="输入消息..." 
+              rows="1"
+            ></textarea>
+            <div class="input-toolbar">
+              <span class="char-count" id="charCount">0 / 4000</span>
+              <button class="send-btn" id="sendBtn" disabled>发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 登录页 -->
+      <div class="page login-page" id="loginPage">
+        <div class="login-content">
+          <div class="logo-medium">🤖</div>
+          <h2 class="login-title">AI 对话助手</h2>
+          <p class="login-desc">登录即可使用全部功能</p>
+          
+          <label class="agreement-checkbox">
+            <input type="checkbox" id="agreementCheck">
+            <span class="checkmark"></span>
+            <span class="check-text">我已阅读并同意 <a href="#">《用户协议》</a> 和 <a href="#">《隐私政策》</a></span>
+          </label>
+          
+          <button class="login-btn" id="loginBtn" disabled>
+            微信一键登录
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 侧栏抽屉 -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>对话历史</h3>
+        <button class="new-chat-btn" id="newChatBtn">
+          <span class="plus-icon">+</span>
+          新建对话
+        </button>
+      </div>
+      
+      <div class="conversation-list" id="conversationList">
+        <div class="empty-history">暂无历史对话</div>
+        <!-- 示例数据 -->
+        <div class="conv-item active" data-id="1">
+          <div class="conv-info">
+            <div class="conv-title">帮我写一首春天的诗</div>
+            <div class="conv-time">2分钟前</div>
+          </div>
+        </div>
+        <div class="conv-item" data-id="2">
+          <div class="conv-info">
+            <div class="conv-title">量子计算的基本原理</div>
+            <div class="conv-time">1小时前</div>
+          </div>
+        </div>
+        <div class="conv-item" data-id="3">
+          <div class="conv-info">
+            <div class="conv-title">推荐几部科幻电影</div>
+            <div class="conv-time">昨天</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="avatar-section">
+          <div class="avatar">U</div>
+          <div class="user-info">
+            <div class="user-name">用户</div>
+            <div class="user-status">普通用户</div>
+          </div>
+        </div>
+        <button class="logout-btn">退出登录</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./scripts/app.js"></script>
+</body>
+</html>
