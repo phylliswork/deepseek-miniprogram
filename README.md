@@ -210,3 +210,25 @@ frame.requestId !== expectedRequestId  ❌ 丢弃
 ---
 
 *— 基于 [DeepSeek Chat](https://chat.deepseek.com/) 交互体验的微信小程序实现 —*
+
+---
+
+## 🎮 Web 演示效果
+
+你可以在浏览器中查看小程序的界面效果！
+
+### 方法一：本地打开（推荐）
+
+1. 下载 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
+2. 导入项目目录 `deepseek-miniprogram/miniprogram`
+3. 点击「编译」即可看到界面
+
+### 方法二：GitHub Pages 在线预览
+
+> ⚡ **正在启用 GitHub Pages**，预计需要 1-2 分钟生效。
+
+请访问：`https://phylliswork.github.io/deepseek-miniprogram/` （等待设置完成）
+
+---
+
+*AI 对话助手 — DeepSeek 式微信小程序*
