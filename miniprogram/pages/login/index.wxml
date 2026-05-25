@@ -1,0 +1,35 @@
+<!-- Login Page: Branding + agreement checkbox + login button -->
+<view class="login-page">
+  <!-- Brand section -->
+  <view class="brand-section">
+    <text class="brand-logo">🤖</text>
+    <text class="brand-title">AI 对话助手</text>
+    <text class="brand-desc">基于深度推理的智能问答，随时为你解答</text>
+  </view>
+
+  <!-- Agreement checkbox -->
+  <view class="agreement-section">
+    <view class="checkbox-row" catchtap="toggleAgree">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        <view wx:if="{{agreed}}" class="checkmark">✓</view>
+      </view>
+      <text class="agreement-text">
+        我已阅读并同意
+        <text class="link-btn" catchtap="onOpenUserAgreement">《用户协议》</text>
+        和
+        <text class="link-btn" catchtap="onOpenPrivacyPolicy">《隐私政策》</text>
+      </text>
+    </view>
+  </view>
+
+  <!-- Login button -->
+  <button class="login-btn {{agreed ? '' : 'disabled'}}" catchtap="onLogin" disabled="{{!agreed}}">
+    微信一键登录
+  </button>
+
+  <!-- Loading state -->
+  <view wx:if="{{loading}}" class="login-loading">
+    <view class="mini-spinner"></view>
+    <text>登录中...</text>
+  </view>
+</view>

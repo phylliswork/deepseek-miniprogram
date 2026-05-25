@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/entry/index",
+    "pages/login/index",
+    "pages/chat/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packages/chat-core",
+      "pages": []
+    },
+    {
+      "root": "packages/account",
+      "pages": [
+        "pages/settings/index",
+        "pages/agreement/user-agreement",
+        "pages/agreement/privacy-policy",
+        "pages/agreement/ai-notice"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "AI 对话助手",
+    "backgroundColor": "#F9FAFB",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "__usePrivacyCheck__": true,
+  "lazyCodeLoading": "requiredComponents"
+}

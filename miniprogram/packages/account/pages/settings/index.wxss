@@ -1,0 +1,55 @@
+/* Settings page styles */
+
+.settings-page {
+  padding: var(--space-3);
+  background-color: var(--color-bg-page);
+  min-height: 100vh;
+}
+
+.section {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+}
+
+.section-title {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  border-bottom: 1rpx solid var(--color-border-light);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.menu-item:active {
+  background-color: var(--color-border-light);
+}
+
+.arrow {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-tertiary);
+}
+
+.item-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.danger-item {
+  color: var(--color-danger);
+}
+
+.danger-arrow {
+  color: var(--color-danger);
+}

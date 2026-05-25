@@ -1,0 +1,36 @@
+/* ErrorRetry styles */
+
+.error-retry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-warning-bg);
+  border: 1rpx solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-sm);
+  margin: var(--space-2) 0;
+}
+
+.error-message {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: #92400E;
+}
+
+.retry-btn {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: #92400E;
+  background-color: transparent;
+  border: 1rpx solid #D97706;
+  border-radius: var(--radius-sm);
+}
+
+.retry-btn::after {
+  border: none;
+}
+
+.retry-btn:active {
+  background-color: rgba(245, 158, 11, 0.2);
+}

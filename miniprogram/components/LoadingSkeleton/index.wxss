@@ -1,0 +1,33 @@
+/* LoadingSkeleton styles */
+
+.skeleton-container {
+  padding: var(--space-3) 0;
+}
+
+.skeleton-line {
+  height: 32rpx;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.w-100 { width: 100%; }
+.w-80 { width: 80%; }
+.w-60 { width: 60%; }
+.w-40 { width: 40%; }
+
+.skeleton-line:last-child {
+  margin-bottom: 0;
+}

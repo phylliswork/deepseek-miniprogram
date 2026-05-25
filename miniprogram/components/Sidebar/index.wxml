@@ -1,0 +1,45 @@
+<!-- Sidebar: Drawer panel from left edge -->
+<view class="sidebar-mask {{visible ? 'visible' : ''}}" bindtap="onMaskTap"></view>
+<view class="sidebar-panel {{visible ? 'slide-in-left' : ''}}">
+  <!-- Header: New chat button -->
+  <view class="sidebar-header">
+    <button class="btn-new-chat" catchtap="onNewChat">
+      <text class="icon-plus">+</text>
+      <text>新对话</text>
+    </button>
+  </view>
+
+  <!-- Conversation list -->
+  <scroll-view
+    class="conversation-list"
+    scroll-y
+    bindscrolltolower="onScrollToLower"
+  >
+    <view wx:if="{{conversations.length === 0}}" class="empty-hint">
+      <text>暂无对话历史</text>
+    </view>
+    <block wx:for="{{conversations}}" wx:key="id">
+      <view
+        class="conv-item {{item.id === currentId ? 'active' : ''}}"
+        catchtap="onSelectSession"
+        data-id="{{item.id}}"
+      >
+        <text class="conv-title text-truncate">{{item.title}}</text>
+        <text class="conv-time">{{formatTime(item.updatedAt)}}</text>
+        <view class="conv-actions" catchtap="onDeleteConfirm" data-id="{{item.id}}">
+          <text class="action-icon">×</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- Bottom section -->
+  <view class="sidebar-footer">
+    <view class="footer-item" catchtap="onSettings">
+      <text>⚙️ 设置</text>
+    </view>
+    <view class="footer-item" catchtap="onAbout">
+      <text>ℹ️ 关于</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "AI 对话助手",
+  "usingComponents": {
+    "Sidebar": "../../components/Sidebar/index",
+    "MessageList": "../../components/MessageList/index",
+    "Composer": "../../components/Composer/index",
+    "EmptyState": "../../components/EmptyState/index"
+  }
+}

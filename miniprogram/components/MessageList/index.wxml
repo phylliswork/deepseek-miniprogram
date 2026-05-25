@@ -1,0 +1,74 @@
+<!-- MessageList: Scrollable message flow -->
+<scroll-view
+  class="message-list"
+  scroll-y
+  scroll-with-animation
+  scroll-into-view="{{scrollId}}"
+  enable-back-to-top
+  bindscroll="onScroll"
+>
+  <!-- Empty state when no messages -->
+  <block wx:if="{{messages.length === 0}}">
+    <slot name="empty"></slot>
+  </block>
+
+  <!-- Message items (ordered by createdAt ascending) -->
+  <block wx:for="{{messages}}" wx:key="id">
+    <view class="msg-row {{item.role === 'user' ? 'msg-user' : 'msg-assistant'}}">
+      <!-- AI avatar -->
+      <view wx:if="{{item.role === 'assistant'}}" class="msg-avatar">
+        <image class="avatar-img" src="/images/ai-avatar.png" mode="aspectFit"></image>
+      </view>
+
+      <!-- Message bubble -->
+      <view class="msg-bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-assistant'}}">
+        <view class="bubble-inner">
+          <!-- Render each block -->
+          <block wx:for="{{item.blocks}}" wx:for-item="block" wx:for-index="bIdx" wx:key="bIdx">
+            <!-- Reasoning block (think block) -->
+            <view wx:if="{{block.type === 'reasoning'}}" class="think-block-wrapper">
+              <ThinkBlock
+                text="{{block.text}}"
+                status="{{block.status}}"
+                stepCount="{{block.seq}}"
+                bind:toggle="onThinkToggle"
+                data-msgid="{{item.id}}"
+                data-bidx="{{bIdx}}"
+              ></ThinkBlock>
+            </view>
+
+            <!-- Hint block (optional guidance) -->
+            <view wx:if="{{block.type === 'hint'}}" class="hint-block">
+              <rich-text nodes="{{block.text}}"></rich-text>
+            </view>
+
+            <!-- Content block (main answer) -->
+            <view wx:if="{{block.type === 'content'}}" class="content-block">
+              <rich-text nodes="{{htmlBlocks[bIdx] || block.text}}"></rich-text>
+            </view>
+          </block>
+
+          <!-- Streaming indicator dots -->
+          <view wx:if="{{streaming && item.status === 'streaming'}}" class="typing-indicator">
+            <text class="typing-dot"></text>
+            <text class="typing-dot"></text>
+            <text class="typing-dot"></text>
+          </view>
+
+          <!-- Action bar after done -->
+          <AnswerActions
+            wx:if="{{item.status === 'done' && item.role === 'assistant'}}"
+            messageId="{{item.id}}"
+            bind:copy="onCopyMsg"
+            bind:regenerate="onRegenerate"
+          ></AnswerActions>
+        </view>
+      </view>
+
+      <!-- User avatar placeholder -->
+      <view wx:if="{{item.role === 'user'}}" class="msg-avatar msg-avatar-right">
+        <view class="avatar-circle user-avatar">U</view>
+      </view>
+    </view>
+  </block>
+</scroll-view>

@@ -1,0 +1,11 @@
+<!-- AnswerActions: Copy & Regenerate button bar -->
+<view class="actions-bar">
+  <view class="action-btn" catchtap="onCopy">
+    <text class="action-icon">📋</text>
+    <text>复制</text>
+  </view>
+  <view class="action-btn" catchtap="onRegenerate">
+    <text class="action-icon">🔄</text>
+    <text>重新生成</text>
+  </view>
+</view>

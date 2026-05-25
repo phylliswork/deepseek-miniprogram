@@ -1,0 +1,138 @@
+/* Sidebar styles */
+
+.sidebar-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.sidebar-mask.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  max-width: var(--sidebar-max-width);
+  height: 100vh;
+  background-color: var(--color-bg-sidebar);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Header with new-chat button */
+.sidebar-header {
+  padding: var(--space-3);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.btn-new-chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 88rpx;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  line-height: 1;
+}
+
+.btn-new-chat::after {
+  border: none;
+}
+
+.icon-plus {
+  font-size: 36rpx;
+  font-weight: 300;
+}
+
+/* Conversation list */
+.conversation-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200rpx;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.conv-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  min-height: 112rpx;
+  cursor: pointer;
+  border-bottom: 1rpx solid var(--color-border-light);
+}
+
+.conv-item.active {
+  background-color: #EEF2FF;
+}
+
+.conv-title {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+.conv-time {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-left: var(--space-2);
+  white-space: nowrap;
+}
+
+.conv-actions {
+  display: none;
+  padding: var(--space-2) var(--space-2);
+  margin-left: var(--space-2);
+}
+
+.conv-item:hover .conv-actions,
+.conv-item:active .conv-actions {
+  display: block;
+}
+
+.action-icon {
+  font-size: var(--font-size-lg);
+  color: var(--color-danger);
+}
+
+/* Footer */
+.sidebar-footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1rpx solid var(--color-border);
+  display: flex;
+  gap: var(--space-3);
+}
+
+.footer-item {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}

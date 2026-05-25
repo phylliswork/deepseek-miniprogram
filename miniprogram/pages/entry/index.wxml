@@ -1,0 +1,5 @@
+<!-- Entry page: Loading indicator while bootstrapping auth -->
+<view class="entry-page">
+  <view class="entry-spinner"></view>
+  <text class="entry-text">正在进入...</text>
+</view>

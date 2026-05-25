@@ -1,0 +1,48 @@
+<!-- Privacy Policy Page -->
+<scroll-view scroll-y class="agreement-page">
+  <view class="agreement-content">
+    <text class="title">隐私政策</text>
+    <text class="date">最后更新日期：2026年5月25日</text>
+
+    <text class="section-title">引言</text>
+    <text class="body">我们深知个人信息对您的重要性，并会尽全力保护您的个人信息安全。本隐私政策旨在帮助您了解我们如何收集、使用、存储和保护您的个人信息。</text>
+
+    <text class="section-title">一、我们收集的信息</text>
+    <text class="body">1. **账号信息**：通过微信授权登录获取的昵称、头像等基本信息。</text>
+    <text class="body">2. **对话数据**：您与AI助手之间的对话内容将临时存储在本地设备中，用于提供连续对话体验。</text>
+    <text class="body">3. **设备信息**：为提高服务稳定性，我们会收集设备型号、操作系统版本等基础信息。</text>
+    <text class="body">4. **日志信息**：系统运行过程中产生的操作日志和错误报告。</text>
+
+    <text class="section-title">二、信息的使用</text>
+    <text class="body">我们仅将收集的信息用于以下目的：</text>
+    <text class="body">1. 为您提供和改善AI对话服务；</text>
+    <text class="body">2. 保障账户安全和系统稳定运行；</text>
+    <text class="body">3. 分析服务使用情况以优化用户体验；</text>
+    <text class="body">4. 遵守法律法规及监管要求。</text>
+
+    <text class="section-title">三、信息的存储与保护</text>
+    <text class="body">1. 您的个人信息将存储在中国境内的服务器上。</text>
+    <text class="body">2. 我们采用行业标准的加密传输（HTTPS/WSS）保护数据传输安全。</text>
+    <text class="body">3. 访问令牌（Token）仅存储在设备本地，不会上传至第三方。</text>
+    <text class="body">4. 对话内容在服务器端仅用于当次请求的处理，不会被长期保存或用于模型训练。</text>
+
+    <text class="section-title">四、信息的共享与披露</text>
+    <text class="body">我们不会向任何第三方出售、出租或交易您的个人信息。仅在以下情况下可能共享信息：</text>
+    <text class="body">1. 根据法律法规或政府机关的要求；</text>
+    <text class="body">2. 为保护 ourselves 或用户的合法权益免受损害；</text>
+    <text class="body">3. 经您明确同意的其他情况。</text>
+
+    <text class="section-title">五、您的权利</text>
+    <text class="body">您有权：</text>
+    <text class="body">1. 查看、更正或删除您的个人信息；</text>
+    <text class="body">2. 注销账户，我们将删除您的所有数据；</text>
+    <text class="body">3. 撤回对您个人信息处理的授权；</text>
+    <text class="body">4. 通过客服渠道行使上述权利。</text>
+
+    <text class="section-title">六、未成年人保护</text>
+    <text class="body">我们不建议未满18周岁的未成年人使用本服务。如我们发现在未事先取得监护人同意的情况下收集了未成年人的个人信息，我们将尽快删除相关数据。</text>
+
+    <text class="section-title">七、联系方式</text>
+    <text class="body">如您对本隐私政策有任何疑问、意见或建议，请通过小程序内客服与我们联系。</text>
+  </view>
+</scroll-view>

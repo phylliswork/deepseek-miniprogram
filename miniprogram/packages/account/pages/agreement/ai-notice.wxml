@@ -1,0 +1,41 @@
+<!-- AI Usage Notice Page -->
+<scroll-view scroll-y class="agreement-page">
+  <view class="agreement-content">
+    <text class="title">AI 使用须知</text>
+    <text class="date">生效日期：2026年5月25日</text>
+
+    <text class="section-title">重要提示</text>
+    <text class="body">在使用本AI对话服务前，请仔细阅读以下须知。继续使用即表示您已阅读并理解本须知。</text>
+
+    <text class="section-title">一、服务内容说明</text>
+    <text class="body">本小程序提供的AI对话服务基于人工智能大语言模型技术，可以回答您的问题、提供建议、协助创作等。但请注意：</text>
+    <text class="body">• AI生成的内容可能包含不准确或不完整的信息；</text>
+    <text class="body">• AI不具备人类的判断力、情感和道德观；</text>
+    <text class="body">• 请勿将AI回复作为法律、医疗、金融等专业领域决策的唯一依据。</text>
+
+    <text class="section-title">二、深度思考模式</text>
+    <text class="body">开启"深度思考"模式后，AI将对复杂问题进行更深入的分析和推理。此模式可能需要更长的响应时间，建议在网络环境良好时使用。</text>
+
+    <text class="section-title">三、使用限制</text>
+    <text class="body">为保护平台健康运行，请您不要：</text>
+    <text class="body">• 发送违法、暴力、色情、歧视性内容；</text>
+    <text class="body">• 尝试诱导AI生成有害或不当内容；</text>
+    <text class="body">• 大量自动化地调用API接口进行恶意攻击；</text>
+    <text class="body">• 利用AI生成虚假信息或进行欺诈活动。</text>
+
+    <text class="section-title">四、数据与隐私</text>
+    <text class="body">您的对话内容仅在当次请求中用于处理您的问题，不会被长期存储用于训练模型。我们遵循《隐私政策》中关于数据采集、使用和保护的承诺。</text>
+
+    <text class="section-title">五、免责声明</text>
+    <text class="body">因AI技术的局限性，我们不对以下情况承担责任：</text>
+    <text class="body">• AI回复的准确性、完整性或时效性；</text>
+    <text class="body">• 因信赖AI回复而导致的直接或间接损失；</text>
+    <text class="body">• 因系统维护、升级或故障导致的服务中断。</text>
+
+    <text class="section-title">六、举报与反馈</text>
+    <text class="body">如您发现AI回复中有不当内容，请通过客服渠道向我们举报。我们将及时核查并采取相应措施。</text>
+
+    <text class="section-title">七、更新与维护</text>
+    <text class="body">本服务将持续迭代优化，我们保留随时调整AI能力范围和使用规则的权利。重大变更将通过通知方式告知用户。</text>
+  </view>
+</scroll-view>

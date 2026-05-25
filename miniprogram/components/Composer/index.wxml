@@ -1,0 +1,52 @@
+<!-- Composer: Multi-line input + send/stop button + thinking toggle -->
+<view class="composer-container {{keyboardVisible ? 'keyboard-open' : ''}}">
+  <!-- Thinking mode toggle row -->
+  <view class="thinking-row">
+    <view class="toggle-wrapper" catchtap="onToggleThinking">
+      <view class="toggle-track {{thinkingEnabled ? 'active' : ''}}">
+        <view class="toggle-thumb {{thinkingEnabled ? 'active' : ''}}"></view>
+      </view>
+      <text class="toggle-label">{{thinkingEnabled ? '深度思考' : '思考模式'}}</text>
+    </view>
+  </view>
+
+  <!-- Text area -->
+  <view class="textarea-wrapper">
+    <textarea
+      class="input-textarea"
+      value="{{value}}"
+      placeholder="{{placeholder || '输入你的问题...'}}"
+      placeholder-class="input-placeholder"
+      auto-height
+      maxlength="{{maxLength}}"
+      disabled="{{disabled}}"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+      show-confirm-bar="{{false}}"
+    ></textarea>
+  </view>
+
+  <!-- Toolbar: char count + send/stop button -->
+  <view class="toolbar">
+    <view class="toolbar-left">
+      <text class="char-count {{charCount >= maxLength * 0.9 ? 'warn' : ''}}">{{charCount}}/{{maxLength}}</text>
+    </view>
+    <view class="toolbar-right">
+      <button
+        wx:if="{{sending}}"
+        class="btn btn-stop"
+        catchtap="onStop"
+      >
+        <text>停止</text>
+      </button>
+      <button
+        wx:else
+        class="btn btn-send {{hasValue ? '' : 'disabled'}}"
+        catchtap="onSend"
+      >
+        <text>发送</text>
+      </button>
+    </view>
+  </view>
+</view>

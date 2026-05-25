@@ -1,0 +1,6 @@
+<!-- LoadingSkeleton: Shimmer placeholder bars -->
+<view class="skeleton-container">
+  <block wx:for="{{lines}}" wx:key="index">
+    <view class="skeleton-line shimmer {{width}}"></view>
+  </block>
+</view>

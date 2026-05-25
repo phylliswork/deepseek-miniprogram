@@ -1,0 +1,44 @@
+/* Privacy policy page styles — reuse agreement layout */
+
+.agreement-page {
+  height: 100vh;
+  padding: var(--space-4);
+  background-color: var(--color-bg-page);
+}
+
+.agreement-content {
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+}
+
+.title {
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin-bottom: var(--space-2);
+}
+
+.date {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.section-title {
+  display: block;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.body {
+  display: block;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-2);
+  text-indent: 2em;
+}

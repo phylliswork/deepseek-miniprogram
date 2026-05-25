@@ -1,0 +1,62 @@
+<!-- Chat Page: Main conversation interface -->
+<view class="chat-page">
+  <!-- Top Navigation Bar -->
+  <view class="nav-bar">
+    <button class="nav-btn nav-btn-history" catchtap="toggleSidebar">
+      <text>📜</text>
+      <text>历史</text>
+    </button>
+    <text class="nav-title">{{currentTitle || 'AI 对话'}}</text>
+    <view style="width: 120rpx;"></view>
+  </view>
+
+  <!-- Main content area -->
+  <scroll-view scroll-y scroll-with-animation class="chat-body" id="chatBody">
+    <!-- Empty state -->
+    <block wx:if="{{messages.length === 0}}">
+      <EmptyState
+        slogan="你的 AI 智能伙伴"
+        suggestions="{{suggestions}}"
+        bind:select:suggestion="onSelectSuggestion"
+      ></EmptyState>
+    </block>
+
+    <!-- Message list -->
+    <block wx:else>
+      <MessageList
+        messages="{{messages}}"
+        streaming="{{isStreaming}}"
+        anchorBottom="{{true}}"
+        scrollId="{{scrollTargetId}}"
+        bind:copy="onCopyMessage"
+        bind:regenerate="onRegenerateMessage"
+      >
+        <slot name="empty"></slot>
+      </MessageList>
+    </block>
+  </scroll-view>
+
+  <!-- Composer fixed at bottom -->
+  <Composer
+    value="{{inputValue}}"
+    disabled="{{isStreaming}}"
+    sending="{{isStreaming}}"
+    thinkingEnabled="{{thinkingEnabled}}"
+    placeholder="{{placeholder}}"
+    bind:update:value="onInputChange"
+    bind:send="onSend"
+    bind:stop="onStop"
+    bind:toggle:thinking="onToggleThinking"
+  ></Composer>
+
+  <!-- Sidebar drawer overlay -->
+  <Sidebar
+    visible="{{sidebarVisible}}"
+    conversations="{{conversations}}"
+    currentId="{{currentConversationId}}"
+    bind:close="hideSidebar"
+    bind:newchat="onNewChat"
+    bind:selectsession="onSelectSession"
+    bind:confirmdel="onDeleteConfirm"
+  ></Sidebar>
+</view>

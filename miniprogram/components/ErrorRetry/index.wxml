@@ -1,0 +1,5 @@
+<!-- ErrorRetry: Warning banner with retry button -->
+<view class="error-retry-banner">
+  <text class="error-message">{{message}}</text>
+  <button class="retry-btn" catchtap="onRetry">重试</button>
+</view>

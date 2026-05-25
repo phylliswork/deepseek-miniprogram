@@ -1,0 +1,39 @@
+<!-- User Agreement Page -->
+<scroll-view scroll-y class="agreement-page">
+  <view class="agreement-content">
+    <text class="title">用户协议</text>
+    <text class="date">最后更新日期：2026年5月25日</text>
+
+    <text class="section-title">一、协议的接受与修改</text>
+    <text class="body">欢迎您使用本小程序。当您开始使用本服务时，即表示您已阅读、理解并同意受本协议的约束。如果您不同意本协议的任何条款，请立即停止使用本服务。</text>
+    <text class="body">我们有权根据需要不时修改本协议。修改后的协议一经公布即生效。如您继续使用本服务，即视为接受修改后的协议。</text>
+
+    <text class="section-title">二、服务内容</text>
+    <text class="body">本小程序提供基于人工智能技术的对话服务，包括但不限于文本问答、内容创作、代码辅助等功能。我们保留随时调整、修改或暂停部分服务的权利。</text>
+
+    <text class="section-title">三、用户行为规范</text>
+    <text class="body">用户在使用本服务时，应遵守国家法律法规，不得利用本服务从事以下行为：</text>
+    <text class="body">1. 发布违法、违规、侵权的内容；</text>
+    <text class="body">2. 传播虚假信息或恶意引导；</text>
+    <text class="body">3. 侵犯他人知识产权或其他合法权益；</text>
+    <text class="body">4. 其他违反法律法规及公序良俗的行为。</text>
+
+    <text class="section-title">四、知识产权</text>
+    <text class="body">本小程序的所有内容（包括但不限于文字、图片、代码、界面设计等）均受知识产权法律保护。未经书面许可，用户不得擅自复制、转载、修改或使用。</text>
+
+    <text class="section-title">五、免责声明</text>
+    <text class="body">AI生成内容仅供参考，不构成任何专业建议（法律、医疗、金融等领域）。用户应根据自身情况审慎判断和使用生成结果。我们对AI生成内容的准确性不作任何明示或暗示的保证。</text>
+
+    <text class="section-title">六、隐私保护</text>
+    <text class="body">我们非常重视用户的隐私保护。详见《隐私政策》了解我们如何收集、使用和保护您的个人信息。</text>
+
+    <text class="section-title">七、协议终止</text>
+    <text class="body">您有权随时停止使用本服务。我们也可能在下列情况下终止您的服务使用权：</text>
+    <text class="body">1. 您违反本协议的规定；</text>
+    <text class="body">2. 根据法律法规的要求；</text>
+    <text class="body">3. 出于安全或其他必要原因。</text>
+
+    <text class="section-title">八、其他</text>
+    <text class="body">本协议的解释、效力及纠纷解决均适用中华人民共和国法律。因本协议产生的任何争议，双方应友好协商解决；协商不成的，任何一方均可向服务提供方所在地有管辖权的人民法院提起诉讼。</text>
+  </view>
+</scroll-view>

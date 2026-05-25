@@ -1,0 +1,136 @@
+/* ============================================
+   Global Reset & Common Classes
+   ============================================ */
+
+/* Import design tokens */
+@import './tokens.wxss';
+@import './mixins.wxss';
+
+/* Page reset */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Universal box-sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* View as flex by default (WeChat miniprogram quirk) */
+view {
+  display: flex;
+}
+
+/* Remove button defaults */
+button {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+/* Scroll smooth */
+scroll-view {
+  scroll-behavior: smooth;
+}
+
+/* Typography defaults */
+text, textarea, input {
+  font-size: var(--font-size-base);
+}
+
+/* Rich-text content resets inside mini-program <rich-text> */
+rich-text {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+rich-text p {
+  margin: 0 0 16rpx 0;
+  line-height: 1.8;
+}
+
+rich-text pre {
+  background-color: var(--color-bg-code);
+  border-radius: var(--radius-sm);
+  padding: 16rpx;
+  overflow-x: auto;
+  margin: 16rpx 0;
+  font-size: 24rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+rich-text code {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 24rpx;
+  background-color: var(--color-bg-code);
+  border-radius: 4rpx;
+  padding: 2rpx 8rpx;
+}
+
+rich-text blockquote {
+  border-left: 4rpx solid var(--color-border);
+  padding-left: 16rpx;
+  margin: 16rpx 0;
+  color: var(--color-text-secondary);
+}
+
+rich-text ul, rich-text ol {
+  padding-left: 32rpx;
+  margin: 12rpx 0;
+}
+
+rich-text li {
+  margin-bottom: 8rpx;
+  line-height: 1.8;
+}
+
+rich-text hr {
+  border: none;
+  border-top: 2rpx solid var(--color-border);
+  margin: 24rpx 0;
+}
+
+/* Common helper classes */
+.hidden {
+  display: none !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.user-select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Safe area bottom padding for notched devices */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0rpx);
+}

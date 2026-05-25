@@ -1,0 +1,24 @@
+<!-- ThinkBlock: Collapsible reasoning/thinking block -->
+<view class="think-block {{collapsed ? 'collapsed' : 'expanded'}}">
+  <!-- Header: always visible -->
+  <view class="think-header" catchtap="onToggle">
+    <view class="header-left">
+      <text class="think-icon">{{status === 'thinking' ? '🧠' : '💡'}}</text>
+      <text class="think-title">{{status === 'thinking' ? '思考中...' : '思考完成'}}</text>
+    </view>
+    <view class="header-right">
+      <view wx:if="{{status === 'thinking'}}" class="spin-dot"></view>
+      <text class="expand-icon {{collapsed ? '' : 'rotated'}}">{{collapsed ? '›' : '‹'}}</text>
+    </view>
+  </view>
+
+  <!-- Body: collapsed content or full text -->
+  <view wx:if="{{!collapsed && status === 'done'}}" class="think-body">
+    <rich-text nodes="{{htmlText}}"></rich-text>
+  </view>
+
+  <!-- Collapsed hint when done -->
+  <view wx:if="{{status === 'done' && collapsed}}" class="think-collapsed-hint">
+    <text>已进行 {{stepCount || '?'}} 步思考 · 点击查看</text>
+  </view>
+</view>

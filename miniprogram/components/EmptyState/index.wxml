@@ -1,0 +1,23 @@
+<!-- EmptyState: Welcome screen when no conversation -->
+<view class="empty-state">
+  <!-- Brand section -->
+  <view class="brand-section">
+    <view class="brand-logo">🤖</view>
+    <text class="brand-slogan">{{slogan}}</text>
+    <text class="brand-sub">支持深度思考模式，让回答更深入</text>
+  </view>
+
+  <!-- Quick suggestion chips -->
+  <scroll-view scroll-x class="suggestions-scroll" enable-flex>
+    <block wx:for="{{suggestions}}" wx:key="label">
+      <view
+        class="chip pill"
+        catchtap="onSelectSuggestion"
+        data-label="{{item.label}}"
+        data-query="{{item.query}}"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </block>
+  </scroll-view>
+</view>

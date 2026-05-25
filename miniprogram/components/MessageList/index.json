@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ThinkBlock": "../ThinkBlock/index",
+    "AnswerActions": "../AnswerActions/index"
+  }
+}
